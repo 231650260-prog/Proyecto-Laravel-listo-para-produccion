@@ -34,10 +34,10 @@ class UsuarioController extends Controller
         return view('usuarios.show', compact('usuario'));
     }
 
-    public function edit(Usuario $usuario)
-    {
-        return view('usuarios.edit', compact('usuario'));
-    }
+   public function edit(Usuario $usuario)
+{
+    return view('usuarios.edit', compact('usuario')); // 'usuarios.edit' busca en la carpeta usuarios
+}
 
     public function update(Request $request, Usuario $usuario)
     {

@@ -11,15 +11,16 @@ return new class extends Migration
      *
      * @return void
      */
-   public function up()
+  public function up(): void
 {
     Schema::create('usuarios', function (Blueprint $table) {
         $table->id();
-        $table->string('nombre'); // Campo para el nombre del usuario [cite: 62]
-        $table->string('email')->unique(); // Campo para el correo (debe ser único) [cite: 63]
-        $table->timestamps(); // Crea campos created_at y updated_at [cite: 64]
+        $table->string('nombre'); // [cite: 512]
+        $table->string('email')->unique(); // [cite: 513]
+        $table->timestamps(); // [cite: 514]
     });
 }
+
 
     /**
      * Reverse the migrations.

@@ -11,15 +11,16 @@ return new class extends Migration
      *
      * @return void
      */
-  public function up(): void
+public function up(): void
 {
     Schema::create('usuarios', function (Blueprint $table) {
         $table->id();
-        $table->string('nombre'); // [cite: 512]
-        $table->string('email')->unique(); // [cite: 513]
-        $table->timestamps(); // [cite: 514]
+        $table->string('nombre');
+        $table->string('email')->unique();
+        $table->timestamps();
     });
 }
+
 
 
     /**

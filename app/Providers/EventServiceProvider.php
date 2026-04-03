@@ -7,6 +7,10 @@ use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
 
+// IMPORTANTE: Importar tus clases personalizadas
+use App\Events\ProductoGuardado;
+use App\Listeners\RegistrarActividad;
+
 class EventServiceProvider extends ServiceProvider
 {
     /**
@@ -17,6 +21,11 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
+        ],
+
+        // PASO 4: Registro del nuevo Evento y su Listener 
+        ProductoGuardado::class => [
+            RegistrarActividad::class,
         ],
     ];
 
